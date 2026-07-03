@@ -5,6 +5,7 @@ import NotFound from "@/pages/NotFound"
 import Docs from "@/pages/Docs"
 import Pricing from "@/pages/Pricing"
 import Enterprise from "@/pages/Enterprise"
+import Playground from "@/pages/Playground"
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
           <Route path="/docs" element={<Docs />} />
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/enterprise" element={<Enterprise />} />
+          <Route path="/playground" element={<Playground />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </MainLayout>
