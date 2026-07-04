@@ -5,10 +5,12 @@ import (
 	"golang.org/x/time/rate"
 
 	"context"
+	"encoding/json"
 	"fmt"
 	"net/http"
 	"time"
 
+	"github.com/DARREN-2000/ai-hypervisor-platform/internal/models"
 	"github.com/google/uuid"
 	"github.com/gorilla/mux"
 	"github.com/gorilla/websocket"
@@ -287,33 +289,112 @@ func (s *APIServer) handleListVMs(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *APIServer) handleCreateVM(w http.ResponseWriter, r *http.Request) {
-	// Implementation stub - full implementation in main codebase
-	s.writeJSON(w, http.StatusCreated, map[string]string{"status": "Creating VM..."})
+	ctx := r.Context()
+	var vm models.VirtualMachine
+	if err := json.NewDecoder(r.Body).Decode(&vm); err != nil {
+		s.writeJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid request body"})
+		return
+	}
+
+	if s.vmManager == nil {
+		s.writeJSON(w, http.StatusServiceUnavailable, map[string]string{"error": "vm manager unavailable"})
+		return
+	}
+
+	if err := s.vmManager.CreateVM(ctx, &vm); err != nil {
+		s.writeError(w, err)
+		return
+	}
+	s.writeJSON(w, http.StatusCreated, vm)
 }
 
 func (s *APIServer) handleGetVM(w http.ResponseWriter, r *http.Request) {
-	// Implementation stub
-	s.writeJSON(w, http.StatusOK, map[string]string{"status": "Getting VM..."})
+	vars := mux.Vars(r)
+	vmID := vars["vmId"]
+	ctx := r.Context()
+
+	if s.vmManager == nil {
+		s.writeJSON(w, http.StatusServiceUnavailable, map[string]string{"error": "vm manager unavailable"})
+		return
+	}
+
+	vm, err := s.vmManager.GetVM(ctx, vmID)
+	if err != nil {
+		s.writeError(w, err)
+		return
+	}
+	s.writeJSON(w, http.StatusOK, vm)
 }
 
 func (s *APIServer) handleUpdateVM(w http.ResponseWriter, r *http.Request) {
-	// Implementation stub
-	s.writeJSON(w, http.StatusOK, map[string]string{"status": "Updating VM..."})
+	s.writeJSON(w, http.StatusNotImplemented, map[string]string{"status": "Updating VM not fully implemented"})
 }
 
 func (s *APIServer) handleDeleteVM(w http.ResponseWriter, r *http.Request) {
+	vars := mux.Vars(r)
+	vmID := vars["vmId"]
+	ctx := r.Context()
+
+	if s.vmManager == nil {
+		s.writeJSON(w, http.StatusServiceUnavailable, map[string]string{"error": "vm manager unavailable"})
+		return
+	}
+
+	if err := s.vmManager.DeleteVM(ctx, vmID); err != nil {
+		s.writeError(w, err)
+		return
+	}
 	w.WriteHeader(http.StatusNoContent)
 }
 
 func (s *APIServer) handleStartVM(w http.ResponseWriter, r *http.Request) {
+	vars := mux.Vars(r)
+	vmID := vars["vmId"]
+	ctx := r.Context()
+
+	if s.vmManager == nil {
+		s.writeJSON(w, http.StatusServiceUnavailable, map[string]string{"error": "vm manager unavailable"})
+		return
+	}
+
+	if err := s.vmManager.StartVM(ctx, vmID); err != nil {
+		s.writeError(w, err)
+		return
+	}
 	s.writeJSON(w, http.StatusAccepted, map[string]string{"status": "Starting VM..."})
 }
 
 func (s *APIServer) handleStopVM(w http.ResponseWriter, r *http.Request) {
+	vars := mux.Vars(r)
+	vmID := vars["vmId"]
+	ctx := r.Context()
+
+	if s.vmManager == nil {
+		s.writeJSON(w, http.StatusServiceUnavailable, map[string]string{"error": "vm manager unavailable"})
+		return
+	}
+
+	if err := s.vmManager.StopVM(ctx, vmID); err != nil {
+		s.writeError(w, err)
+		return
+	}
 	s.writeJSON(w, http.StatusAccepted, map[string]string{"status": "Stopping VM..."})
 }
 
 func (s *APIServer) handleRebootVM(w http.ResponseWriter, r *http.Request) {
+	vars := mux.Vars(r)
+	vmID := vars["vmId"]
+	ctx := r.Context()
+
+	if s.vmManager == nil {
+		s.writeJSON(w, http.StatusServiceUnavailable, map[string]string{"error": "vm manager unavailable"})
+		return
+	}
+
+	if err := s.vmManager.RebootVM(ctx, vmID); err != nil {
+		s.writeError(w, err)
+		return
+	}
 	s.writeJSON(w, http.StatusAccepted, map[string]string{"status": "Rebooting VM..."})
 }
 

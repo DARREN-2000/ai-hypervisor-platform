@@ -24,11 +24,13 @@ var (
 
 // Dependencies holds shared infrastructure clients.
 type Dependencies struct {
-	Config *config.PlatformConfig
-	Logger *logrus.Logger
-	DB     *sql.DB
-	Redis  *redis.Client
-	NATS   *nats.Conn
+	Config     *config.PlatformConfig
+	Logger     *logrus.Logger
+	DB         *sql.DB
+	Redis      *redis.Client
+	NATS       *nats.Conn
+	StateStore *postgres.StateStore
+	EventBus   *messaging.EventBus
 }
 
 // Build initializes infrastructure dependencies.
@@ -56,11 +58,13 @@ func Build(ctx context.Context, cfg *config.PlatformConfig, logger *logrus.Logge
 	}
 
 	return &Dependencies{
-		Config: cfg,
-		Logger: logger,
-		DB:     db,
-		Redis:  redisClient,
-		NATS:   natsConn,
+		Config:     cfg,
+		Logger:     logger,
+		DB:         db,
+		Redis:      redisClient,
+		NATS:       natsConn,
+		StateStore: postgres.NewStateStore(db),
+		EventBus:   messaging.NewEventBus(natsConn),
 	}, nil
 }
 
