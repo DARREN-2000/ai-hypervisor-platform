@@ -24,6 +24,7 @@ export default function Navbar() {
   const navLinks = [
     { name: "Features", href: "/#features" },
     { name: "Documentation", href: "/docs" },
+    { name: "Playground", href: "/playground" },
     { name: "Pricing", href: "/pricing" },
     { name: "Enterprise", href: "/enterprise" },
   ]
@@ -64,7 +65,9 @@ export default function Navbar() {
             <span>K</span>
           </button>
           <Button variant="ghost" className="text-sm">Log in</Button>
-          <Button size="sm">Deploy Now</Button>
+          <Link to="/playground">
+            <Button size="sm">Deploy Now</Button>
+          </Link>
         </div>
 
         {/* Mobile Toggle */}
@@ -92,7 +95,9 @@ export default function Navbar() {
           ))}
           <div className="flex flex-col gap-3 mt-4">
             <Button variant="outline" className="w-full justify-center">Log in</Button>
-            <Button className="w-full justify-center">Deploy Now</Button>
+            <Link to="/playground" className="w-full">
+              <Button className="w-full justify-center">Deploy Now</Button>
+            </Link>
           </div>
         </div>
       )}
