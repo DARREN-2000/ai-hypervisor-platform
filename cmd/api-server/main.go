@@ -114,9 +114,9 @@ func runAPIServer(cmd *cobra.Command, args []string) {
 	// Initialize service implementations and inject them here.
 	gpuOrch := &mocks.MockGPUOrchestrator{}
 	taskExec := &mocks.MockTaskExecutor{}
-	eventBus := &mocks.MockEventBus{}
+	eventBus := deps.EventBus
 	auditLogger := &mocks.MockAuditLogger{}
-	stateStore := &mocks.MockStateStore{}
+	stateStore := deps.StateStore
 	resMon := &mocks.MockResourceMonitor{}
 
 	vmMgrDeps := vmmanager.Dependencies{
