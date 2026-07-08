@@ -1,6 +1,6 @@
 # Deployment Strategy
 
-This document outlines the recommended strategies for deploying the AI Hypervisor Platform (Onyx) in production environments.
+This document outlines the recommended strategies for deploying the AI Hypervisor Platform (onVMs) in production environments.
 
 ## Deployment Topologies
 
@@ -21,6 +21,6 @@ To ensure the control plane remains available:
 
 ## Upgrades
 
-Onyx components are backwards compatible within minor version releases.
+onVMs components are backwards compatible within minor version releases.
 1. Upgrade the Control Plane components first (API, Scheduler, VM Manager).
 2. Upgrade the Host Agents progressively across the bare-metal fleet. Existing VMs will not be affected by a `host-agent` restart.

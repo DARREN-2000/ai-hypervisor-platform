@@ -37,15 +37,15 @@ export default function Footer() {
               <div className="w-6 h-6 rounded-md bg-white text-black flex items-center justify-center font-bold text-xs shadow-[inset_0_1px_0_rgba(255,255,255,1)]">
                 O
               </div>
-              <span className="font-semibold text-base tracking-tight ml-1">Onyx</span>
+              <span className="font-semibold text-base tracking-tight ml-1">onVMs</span>
             </Link>
             <p className="text-text-muted text-sm mb-6 max-w-sm leading-relaxed">
               The operating system for AI infrastructure. Unify, orchestrate, and scale with a single command.
             </p>
             <div className="flex items-center gap-4 text-text-muted">
-              <a href="https://github.com/onyx" aria-label="GitHub" className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white rounded-sm"><Github size={18} /></a>
-              <a href="https://twitter.com/onyx" aria-label="Twitter" className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white rounded-sm"><Twitter size={18} /></a>
-              <a href="https://linkedin.com/company/onyx" aria-label="LinkedIn" className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white rounded-sm"><Linkedin size={18} /></a>
+              <a href="https://github.com/onvms" aria-label="GitHub" className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white rounded-sm"><Github size={18} /></a>
+              <a href="https://twitter.com/onvms" aria-label="Twitter" className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white rounded-sm"><Twitter size={18} /></a>
+              <a href="https://linkedin.com/company/onvms" aria-label="LinkedIn" className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white rounded-sm"><Linkedin size={18} /></a>
             </div>
           </div>
 
@@ -69,7 +69,7 @@ export default function Footer() {
 
         <div className="border-t border-white/[0.08] pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-text-muted text-sm">
-            © {new Date().getFullYear()} Onyx Inc. All rights reserved.
+            © {new Date().getFullYear()} onVMs Inc. All rights reserved.
           </p>
           <div className="flex items-center gap-2 text-sm text-text-muted">
             <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></span>

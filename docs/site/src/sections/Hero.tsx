@@ -15,7 +15,7 @@ export default function Hero() {
           className="mb-8"
         >
           <Badge variant="outline" className="px-4 py-1.5 border-white/10 bg-white/5 backdrop-blur-md rounded-full text-sm flex items-center gap-2 hover:bg-white/10 transition-colors cursor-pointer">
-            <span className="text-blue-400">✨ Onyx 1.0 is now available</span>
+            <span className="text-blue-400">✨ onVMs 1.0 is now available</span>
             <span className="text-text-muted">Introducing multi-cloud roaming</span>
             <ChevronRight size={14} className="text-text-muted" />
           </Badge>
@@ -72,14 +72,14 @@ export default function Hero() {
               </div>
               <div className="mx-auto flex items-center gap-2 text-[11px] text-text-muted font-mono opacity-80">
                 <Terminal size={12} />
-                ~ / projects / onyx
+                ~ / projects / onvms
               </div>
             </div>
             {/* Window Body */}
             <div className="p-6 text-left font-mono text-sm leading-relaxed text-zinc-300 bg-[#050505] h-[300px] overflow-hidden">
               <div className="flex items-center gap-3 mb-2">
                 <span className="text-zinc-500">➜</span>
-                <span className="text-zinc-100 font-medium">onyx deploy --cluster=h100-pool</span>
+                <span className="text-zinc-100 font-medium">onvms deploy --cluster=h100-pool</span>
               </div>
               <motion.div
                 initial={{ opacity: 0 }}
@@ -91,7 +91,7 @@ export default function Hero() {
                 <div className="text-zinc-500">[3/4] <span className="text-zinc-400">Establishing eBPF network routes...</span> <span className="text-zinc-300">Done</span></div>
                 <div className="text-zinc-500">[4/4] <span className="text-zinc-400">Starting distributed training job...</span> <span className="text-zinc-300">Done</span></div>
                 <div className="mt-4 text-zinc-300">Success. Job <span className="text-white font-medium">'llama-3-finetune'</span> is running in namespace <span className="text-white font-medium">'prod'</span>.</div>
-                <div className="mt-2 text-zinc-500">Dashboard: <a href="#" className="text-zinc-300 hover:text-white underline decoration-zinc-700 underline-offset-4">console.onyx.dev/jobs/llama-3-finetune</a></div>
+                <div className="mt-2 text-zinc-500">Dashboard: <a href="#" className="text-zinc-300 hover:text-white underline decoration-zinc-700 underline-offset-4">console.onvms.dev/jobs/llama-3-finetune</a></div>
               </motion.div>
             </div>
           </div>

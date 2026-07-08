@@ -1,6 +1,6 @@
 # Configuration
 
-Onyx components are configured via YAML files, environment variables, or command-line flags. Environment variables take precedence over YAML files.
+onVMs components are configured via YAML files, environment variables, or command-line flags. Environment variables take precedence over YAML files.
 
 ## Sample Configuration File
 
@@ -14,14 +14,14 @@ server:
 database:
   host: "postgres-svc"
   port: 5432
-  user: "onyx"
+  user: "onvms"
   password: "${DB_PASSWORD}" # Replaced via environment variable
-  dbname: "onyxdb"
+  dbname: "onvmsdb"
   sslmode: "disable"
 
 nats:
   url: "nats://nats-svc:4222"
-  cluster_id: "onyx-cluster"
+  cluster_id: "onvms-cluster"
   client_id: "api-server-1"
 
 redis:
@@ -34,11 +34,11 @@ security:
 
 ## Environment Variables
 
-All configuration keys can be overridden by environment variables by prefixing with `ONYX_` and replacing `.` with `_`.
+All configuration keys can be overridden by environment variables by prefixing with `ONVMS_` and replacing `.` with `_`.
 
 For example, to override `database.host`, set:
 ```bash
-export ONYX_DATABASE_HOST="192.168.1.100"
+export ONVMS_DATABASE_HOST="192.168.1.100"
 ```
 
 ## Scheduler Policies

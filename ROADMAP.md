@@ -1,6 +1,6 @@
-# Onyx Platform Roadmap
+# onVMs Platform Roadmap
 
-The roadmap outlines the strategic direction and upcoming features for the AI Hypervisor Platform (Onyx). It is updated quarterly.
+The roadmap outlines the strategic direction and upcoming features for the AI Hypervisor Platform (onVMs). It is updated quarterly.
 
 ## Q3 2024 (Current Quarter)
 - **Advanced MIG Support:** Full lifecycle management for NVIDIA Multi-Instance GPU (MIG) slicing, allowing fractional GPU allocation.

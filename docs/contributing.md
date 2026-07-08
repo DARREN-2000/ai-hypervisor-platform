@@ -1,6 +1,6 @@
 # Developer Guide & Contributing
 
-We love pull requests! Here's a quick guide on how to contribute to the Onyx Platform.
+We love pull requests! Here's a quick guide on how to contribute to the onVMs Platform.
 
 ## Local Development Setup
 

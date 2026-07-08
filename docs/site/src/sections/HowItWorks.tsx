@@ -2,9 +2,9 @@ import { motion } from "framer-motion"
 
 export default function HowItWorks() {
   const steps = [
-    { num: "01", title: "Connect your clouds", desc: "Install the Onyx agent on any Kubernetes cluster or bare-metal Linux machine. Onyx automatically discovers GPUs and negotiates network topologies." },
+    { num: "01", title: "Connect your clouds", desc: "Install the onVMs agent on any Kubernetes cluster or bare-metal Linux machine. onVMs automatically discovers GPUs and negotiates network topologies." },
     { num: "02", title: "Define your workload", desc: "Write a simple YAML file or use our Python SDK to describe your training job, required resources, and Docker image." },
-    { num: "03", title: "Onyx schedules it", desc: "Our deterministic scheduler finds the optimal nodes, provisions them, sets up zero-copy networking, and starts your job in milliseconds." },
+    { num: "03", title: "onVMs schedules it", desc: "Our deterministic scheduler finds the optimal nodes, provisions them, sets up zero-copy networking, and starts your job in milliseconds." },
   ]
 
   return (

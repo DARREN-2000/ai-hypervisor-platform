@@ -3,9 +3,9 @@ import { ChevronDown } from 'lucide-react'
 
 export default function FAQ() {
   const faqs = [
-    { q: "Do I need to migrate off Kubernetes?", a: "No. Onyx runs alongside or on top of your existing Kubernetes clusters. It acts as a specialized scheduler for ML workloads." },
-    { q: "How is billing handled for multi-cloud?", a: "Onyx provides a unified billing dashboard. You pay your cloud providers directly, and Onyx charges a small orchestration fee per GPU hour." },
-    { q: "Is Onyx open source?", a: "The core scheduling and eBPF networking engine is open source. The enterprise control plane and RBAC features are commercial." }
+    { q: "Do I need to migrate off Kubernetes?", a: "No. onVMs runs alongside or on top of your existing Kubernetes clusters. It acts as a specialized scheduler for ML workloads." },
+    { q: "How is billing handled for multi-cloud?", a: "onVMs provides a unified billing dashboard. You pay your cloud providers directly, and onVMs charges a small orchestration fee per GPU hour." },
+    { q: "Is onVMs open source?", a: "The core scheduling and eBPF networking engine is open source. The enterprise control plane and RBAC features are commercial." }
   ]
 
   return (

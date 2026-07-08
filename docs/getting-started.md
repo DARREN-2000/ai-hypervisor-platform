@@ -1,6 +1,6 @@
-# Getting Started with Onyx
+# Getting Started with onVMs
 
-This guide will walk you through setting up a local development environment to experiment with the AI Hypervisor Platform (Onyx).
+This guide will walk you through setting up a local development environment to experiment with the AI Hypervisor Platform (onVMs).
 
 ## Prerequisites
 
@@ -28,7 +28,7 @@ make setup-dev
 
 ## 3. Start Infrastructure Dependencies
 
-Onyx relies on PostgreSQL (state), Redis (caching), and NATS JetStream (messaging). We provide a Docker Compose file to spin these up locally.
+onVMs relies on PostgreSQL (state), Redis (caching), and NATS JetStream (messaging). We provide a Docker Compose file to spin these up locally.
 
 ```bash
 docker-compose up -d

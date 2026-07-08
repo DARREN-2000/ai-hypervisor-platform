@@ -1,6 +1,6 @@
 # Performance Tuning
 
-Onyx is designed for bare-metal performance, but specific configuration tuning is required to achieve absolute minimal latency for AI workloads.
+onVMs is designed for bare-metal performance, but specific configuration tuning is required to achieve absolute minimal latency for AI workloads.
 
 ## Control Plane Performance
 
@@ -23,4 +23,4 @@ Ensure IOMMU is enabled (`intel_iommu=on` or `amd_iommu=on`) and the vfio-pci dr
 For large memory footprints (typical in AI training), configure 1GB Hugepages to reduce TLB misses.
 1. Update GRUB: `default_hugepagesz=1G hugepagesz=1G hugepages=100`
 
-*Note: The Onyx Scheduler automatically detects Hugepage availability and configures libvirt domains accordingly.*
+*Note: The onVMs Scheduler automatically detects Hugepage availability and configures libvirt domains accordingly.*

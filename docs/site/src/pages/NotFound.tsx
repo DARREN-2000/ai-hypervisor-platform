@@ -17,7 +17,7 @@ export default function NotFound() {
         <h2 className="text-xl font-semibold text-text-main mb-4">Page Not Found</h2>
 
         <p className="text-text-muted mb-8">
-          The page you are looking for might have been removed, had its name changed, or is temporarily unavailable as we continue building the Onyx platform.
+          The page you are looking for might have been removed, had its name changed, or is temporarily unavailable as we continue building the onVMs platform.
         </p>
 
         <Link to="/">

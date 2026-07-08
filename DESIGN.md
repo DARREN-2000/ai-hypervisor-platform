@@ -1,17 +1,17 @@
 # Design Principles & Philosophy
 
-The AI Hypervisor Platform (Onyx) is built upon several core design principles that prioritize reliability, performance, and deterministic behavior for high-value AI workloads.
+The AI Hypervisor Platform (onVMs) is built upon several core design principles that prioritize reliability, performance, and deterministic behavior for high-value AI workloads.
 
 ## 1. Zero Overhead for AI
 
-Virtualization typically introduces latency. Onyx is designed to minimize this impact:
+Virtualization typically introduces latency. onVMs is designed to minimize this impact:
 - **Direct Hardware Passthrough:** GPU devices and NVLink fabrics are passed directly to the VM, avoiding software emulation layers.
 - **NUMA Pinning:** The scheduler ensures that VM virtual CPUs and memory are pinned to the same physical NUMA node as the assigned GPU, preventing costly cross-socket memory accesses via QPI/UPI.
 - **CPU Isolation:** Control plane components run on dedicated or isolated cores, preventing interference with guest workloads.
 
 ## 2. Event-Driven & Asynchronous
 
-Traditional synchronous API architectures bottleneck under heavy load (e.g., mass VM provisioning). Onyx uses an event-driven architecture powered by **NATS JetStream**.
+Traditional synchronous API architectures bottleneck under heavy load (e.g., mass VM provisioning). onVMs uses an event-driven architecture powered by **NATS JetStream**.
 - **Loose Coupling:** Services communicate via events (e.g., `vm.provision.requested`) rather than direct RPC calls.
 - **Resilience:** If a service (like `task-executor`) crashes, NATS retains the message until it is successfully acknowledged, ensuring no dropped tasks.
 - **Scalability:** Multiple instances of a service can form a queue group, dynamically distributing the processing load.
