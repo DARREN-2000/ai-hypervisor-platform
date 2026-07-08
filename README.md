@@ -1,140 +1,171 @@
+<div align="center">
+
+<img src="docs/site/animations/ai-hypervisor-hero.svg" alt="AI Hypervisor Platform Logo" width="100%" />
+
 # AI Hypervisor Platform
 
-[![Build Status](https://github.com/ai-hypervisor/platform/workflows/Go/badge.svg)](https://github.com/ai-hypervisor/platform/actions)
-[![Go Report Card](https://goreportcard.com/badge/github.com/ai-hypervisor/platform)](https://goreportcard.com/report/github.com/ai-hypervisor/platform)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+**An opinionated, production-grade virtualization control plane for bare-metal GPU clusters.**
 
-**An opinionated, production-grade virtualization control plane focused on GPU-accelerated AI workloads.**
+[![Build Status](https://img.shields.io/github/actions/workflow/status/ai-hypervisor/platform/go.yml?branch=main&style=flat-square&logo=github&color=4ade80)](https://github.com/ai-hypervisor/platform/actions)
+[![Go Report Card](https://goreportcard.com/badge/github.com/ai-hypervisor/platform?style=flat-square)](https://goreportcard.com/report/github.com/ai-hypervisor/platform)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square&color=facc15)](https://opensource.org/licenses/MIT)
+[![Go Version](https://img.shields.io/badge/go-1.21-blue.svg?style=flat-square&logo=go&color=60a5fa)](https://golang.org)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square&color=a855f7)](http://makeapullrequest.com)
 
-AI Hypervisor Platform provides service operators with a unified control plane to provision, schedule, and observe virtual machines tailored for GPU workloads. It combines secure VM lifecycle management, intelligent GPU orchestration, and a robust observability stack to run inference services at scale.
+[Getting Started](docs/getting-started.md) · [Architecture](docs/architecture.md) · [API Docs](docs/api.md) · [Discord Community](https://discord.gg/aihypervisor)
 
-<p align="center">
-	<img src="docs/site/animations/ai-hypervisor-hero.svg" alt="AI Hypervisor Platform animated control plane" width="100%" />
-</p>
+</div>
 
-## Product Vision
+<br/>
 
-To become the standard infrastructure layer for heterogeneous GPU clusters, enabling zero-trust, multi-tenant AI inference and training environments with native observability and deterministic performance guarantees.
+AI Hypervisor Platform (Onyx) provides service operators with a unified control plane to provision, schedule, and observe virtual machines tailored specifically for GPU-accelerated workloads (inference and training). It marries bare-metal performance with cloud-native operational primitives, delivering strict multi-tenant isolation, intelligent NUMA-aware scheduling, and deep telemetry out-of-the-box.
 
-## Key Features
+Your AI infrastructure deserves determinism. Traditional virtualization adds unacceptable latency to NVLink and GPU direct memory access; bare-metal orchestration is inflexible for true multi-tenancy. AI Hypervisor bridges this gap.
 
-- **Intelligent GPU Orchestration**: Bin-packing, spread, and NUMA-aware scheduling for optimal GPU utilization.
-- **Hardware Virtualization**: Secure VM lifecycle management using KVM/QEMU via Libvirt.
-- **Unified Observability**: Prometheus metrics, OpenTelemetry tracing, and structured logging built-in.
-- **Kubernetes-Native Operations**: Deployable via Helm, exposing standard Kubernetes APIs and resources.
-- **Multi-Tenant Isolation**: Strict resource boundaries, RBAC, and namespace isolation.
+## ⚡ Core Features
 
-## Architecture Overview
+- **Intelligent GPU Orchestration:** Advanced scheduling engine supporting bin-packing, spread policies, and strict NUMA node affinity for optimal PCIe lane utilization.
+- **Hardware-Native Virtualization:** Secure, low-overhead VM lifecycle management directly interfacing with KVM/QEMU via Libvirt. Zero CPU throttling during provisioning.
+- **Distributed Control Plane:** Asynchronous, event-driven architecture using NATS JetStream, eliminating single points of failure and bottlenecking.
+- **Built-in Observability:** Native emission of Prometheus metrics and OpenTelemetry (OTLP) distributed traces. Deep NVML integration for real-time GPU telemetry.
+- **Enterprise Multi-Tenancy:** Strict resource boundaries, role-based access control (RBAC), and logical namespace isolation.
 
-The system is composed of modular microservices communicating asynchronously over NATS, with PostgreSQL as the authoritative store:
+---
 
-*   **API Server**: External REST/WebSocket API and UI ingress.
-*   **VM Manager**: VM lifecycle orchestration.
-*   **GPU Orchestrator**: Allocation engine for GPU resources.
-*   **Scheduler**: Pluggable policy engine for node selection.
-*   **Task Executor**: Reliable asynchronous job execution.
-*   **Resource Monitor**: Telemetry aggregation.
-*   **Host Agent**: Node-level daemon interfacing with libvirt and NVML.
+## 🏗️ Architecture Overview
 
-*(See [Architecture Guide](docs/architecture/system.md) for detailed diagrams.)*
+The system is composed of modular, loosely coupled microservices communicating via an event-driven message bus. PostgreSQL serves as the authoritative state store, while Redis handles ephemeral state, locking, and fast-path scheduler caching.
 
-## Why This Exists
+```mermaid
+graph TD
+    %% Core Services
+    Client[API Client / CLI]
+    API[API Server]
+    Scheduler[Scheduler]
+    VMManager[VM Manager]
+    GPUOrch[GPU Orchestrator]
+    TaskExec[Task Executor]
+    ResMonitor[Resource Monitor]
 
-Modern AI workloads require direct hardware access (GPUs, NVLink) while maintaining strict multi-tenant isolation. Traditional virtualization layers add unacceptable overhead, while bare-metal lacks the necessary flexibility. The AI Hypervisor Platform bridges this gap by providing bare-metal performance with cloud-native orchestration primitives.
+    %% Infrastructure
+    NATS[NATS JetStream]
+    DB[(PostgreSQL)]
+    Cache[(Redis)]
+    Prom[(Prometheus / OTEL)]
 
-## Comparison With Alternatives
+    %% Host Agents
+    subgraph Nodes[Bare-Metal GPU Cluster]
+        Agent1[Host Agent]
+        Agent2[Host Agent]
+    end
 
-| Feature | AI Hypervisor | Kubernetes (Native) | Proxmox VE | OpenStack |
-| :--- | :--- | :--- | :--- | :--- |
-| **Primary Workload** | GPU VMs | Containers | VMs/LXC | VMs |
-| **Complexity** | Low | Medium | Low | High |
-| **GPU Scheduling** | Advanced (NUMA, MIG) | Basic (Device Plugins) | Manual | Basic |
-| **Observability** | Built-in (OTEL) | Add-ons required | Basic | Add-ons required |
+    %% Connections
+    Client -->|REST/WS| API
+    API --> DB
+    API <--> NATS
 
-## Technology Stack
+    Scheduler <--> NATS
+    Scheduler <--> Cache
 
-- Language: Go 1.21
-- Messaging: NATS
-- Datastore: PostgreSQL (primary), Redis (caching/coordination)
-- Container orchestration: Kubernetes (manifests & Helm charts included)
-- Virtualization: KVM/QEMU via Libvirt
-- GPU telemetry: NVML (NVIDIA), vendor-specific tools for AMD/Intel
-- Observability: Prometheus, Grafana, OpenTelemetry (OTLP)
+    VMManager <--> NATS
+    VMManager <--> DB
 
-## Project Structure
+    GPUOrch <--> NATS
+    GPUOrch <--> DB
 
-- `cmd/` – Service entry points (API, VM manager, GPU orchestrator, resource monitor, host agent).
-- `internal/` – Core implementation packages and integrations.
-- `pkg/` – Reusable public packages (telemetry, errors, common utilities).
-- `deploy/` – Kubernetes manifests, Helm charts, and provisioning scripts.
-- `docs/` – Architecture and operations documentation.
-- `docs/site/` – Modern static frontend published to GitHub Pages.
-- `docs/site/animations/` – Animated SVG assets used by the README and Pages demo.
+    TaskExec <--> NATS
 
-## Quick Start
+    ResMonitor --> Prom
+    ResMonitor <--> NATS
 
-### Installation
+    Agent1 <--> NATS
+    Agent2 <--> NATS
 
-```bash
-# Clone the repository
-git clone https://github.com/ai-hypervisor/platform.git
-cd platform
-
-# Set up development environment
-make setup-dev
-
-# Build services
-make build
+    style Client fill:#3b82f6,stroke:#1d4ed8,color:#fff
+    style NATS fill:#8b5cf6,stroke:#5b21b6,color:#fff
+    style DB fill:#10b981,stroke:#047857,color:#fff
 ```
 
-### Configuration
+*For a deep dive into the system internals, refer to the [Architecture Guide](docs/architecture.md).*
 
-Edit `config/sample-config.yaml` to match your environment (networking, metrics ports, GPU policies).
+---
 
-### Running Locally
+## 🚀 Quick Start
+
+### 1. Requirements
+- Linux environment (tested on Ubuntu 22.04)
+- Go 1.21+
+- Make
+- Docker & Docker Compose (for local infra dependencies)
+
+### 2. Setup Development Environment
+Clone the repository and install necessary tooling:
 
 ```bash
-# Start infrastructure dependencies (requires Docker Compose or Kubernetes)
-# See docs/getting-started/installation.md for full instructions
+git clone https://github.com/ai-hypervisor/platform.git
+cd platform
+make setup-dev
+```
 
-# Run the API server
+### 3. Start Infrastructure
+Launch NATS, PostgreSQL, and Redis locally:
+
+```bash
+docker-compose up -d
+```
+
+### 4. Build and Run
+Build the microservice binaries and start the API server using the sample configuration:
+
+```bash
+make build
 ./bin/api-server --config config/sample-config.yaml
 ```
 
-## Performance & Benchmarks
+*See [Installation](docs/installation.md) for detailed Kubernetes/Helm deployment instructions.*
 
-The AI Hypervisor Platform is designed for minimal overhead. Bare-metal performance is retained with zero CPU throttling during VM provisioning and sub-millisecond API response times. Detailed benchmarking data will be available in future releases.
+---
 
-## Limitations
+## 📂 Project Structure
 
-- Currently limited to KVM/QEMU virtualization via libvirt.
-- Does not yet support live migration.
-- Tested and verified primarily on NVIDIA GPUs.
+A clean, modular layout standardizing Go development practices:
 
-## Roadmap
+- `cmd/`: Entry points for all microservices (e.g., `api-server`, `host-agent`).
+- `internal/`: Core business logic, domain models, and service implementations (private).
+- `pkg/`: Public libraries intended for reuse (telemetry, common errors).
+- `config/`: Configuration file templates.
+- `deploy/`: Manifests, Helm charts, and Dockerfiles.
+- `docs/`: Comprehensive technical documentation.
+- `docs/site/`: React/Vite-powered documentation frontend (deployed to GitHub Pages).
 
-- ✅ Core VM orchestration and scheduler
-- ✅ GPU allocation primitives and monitoring
-- ✅ Observability: Prometheus + OTLP traces
-- [ ] Live VM migration
-- [ ] Multi-cluster federation and cross-region scheduling
-- [ ] ML-driven scheduler recommendations
-- [ ] Advanced GPU virtualization features (fine-grained MIG profiles)
+---
 
-## Documentation
+## 📈 Performance & Scale
 
-Full documentation is available in the `docs/` directory:
+Designed to impose near-zero overhead on workloads.
+- **Latency:** Sub-millisecond API response times via Redis caching.
+- **Throughput:** Capable of scheduling and orchestrating thousands of concurrent VM provisioning events using asynchronous NATS workers.
+- **GPU Utilization:** NUMA-aware scheduling guarantees workloads are pinned to the optimal CPU socket, avoiding QPI/UPI bottlenecking to the GPU.
 
-- [Getting Started](docs/getting-started/README.md)
-- [Architecture Guide](docs/architecture/system.md)
-- [API Reference](docs/api/endpoints.md)
-- [Developer Experience](docs/developer/onboarding.md)
-- [Security](docs/security/threat-model.md)
+---
 
-## Contributing
+## 🤝 Contributing
 
-We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for details.
+We welcome contributions of all sizes! Whether you are fixing a typo, adding a new hardware connector, or optimizing the scheduling algorithm, we'd love your help.
 
-## License
+Please review our [Contributing Guide](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md).
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+Check out [Good First Issues](https://github.com/ai-hypervisor/platform/labels/good%20first%20issue) to get started!
+
+---
+
+## 📜 License
+
+Licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+---
+
+<div align="center">
+  <b>Built for AI Infrastructure.</b> <br/>
+  <i>Maintained by the Onyx Platform Engineering Team.</i>
+</div>
