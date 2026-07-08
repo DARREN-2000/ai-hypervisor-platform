@@ -11,7 +11,7 @@ export default function Architecture() {
             <span className="text-text-muted">Cloud-native flexibility.</span>
           </h2>
           <p className="text-lg text-text-muted leading-relaxed">
-            Onyx bypasses standard Linux networking stacks using custom eBPF filters, delivering near-bare-metal latency across distributed clusters.
+            onVMs bypasses standard Linux networking stacks using custom eBPF filters, delivering near-bare-metal latency across distributed clusters.
           </p>
         </div>
 
@@ -29,13 +29,13 @@ export default function Architecture() {
 
             <div className="w-px h-8 bg-gradient-to-b from-blue-500/50 to-purple-500/50" />
 
-            {/* Layer 2: Onyx */}
+            {/* Layer 2: onVMs */}
             <motion.div
               whileHover={{ scale: 1.02 }}
               className="w-full glass p-6 text-center shadow-[0_0_30px_rgba(121,40,202,0.2)] border-purple-500/50 relative overflow-hidden"
             >
               <div className="absolute inset-0 animate-flow opacity-20 bg-[linear-gradient(90deg,transparent_0%,rgba(255,255,255,0.2)_50%,transparent_100%)] bg-[length:200%_100%]" />
-              <span className="text-xl font-bold text-white relative z-10">Onyx Control Plane & eBPF Router</span>
+              <span className="text-xl font-bold text-white relative z-10">onVMs Control Plane & eBPF Router</span>
             </motion.div>
 
             <div className="flex gap-16 md:gap-32 h-8">

@@ -1,6 +1,6 @@
 # API Examples
 
-This section provides practical examples of interacting with the Onyx API.
+This section provides practical examples of interacting with the onVMs API.
 
 *Note: Replace `<token>` with your actual JWT and `localhost:8080` with your API server address.*
 

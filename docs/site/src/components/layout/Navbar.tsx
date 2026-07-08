@@ -42,7 +42,7 @@ export default function Navbar() {
             <div className="w-7 h-7 rounded-md bg-white text-black flex items-center justify-center font-bold text-sm shadow-[inset_0_1px_0_rgba(255,255,255,1)]">
               O
             </div>
-            <span className="font-semibold text-base tracking-tight ml-1">Onyx</span>
+            <span className="font-semibold text-base tracking-tight ml-1">onVMs</span>
           </Link>
         </div>
 

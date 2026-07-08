@@ -1,6 +1,6 @@
 # Support Options
 
-Welcome to the AI Hypervisor Platform! We want to ensure you are successful in deploying and operating Onyx.
+Welcome to the AI Hypervisor Platform! We want to ensure you are successful in deploying and operating onVMs.
 
 ## Community Support
 
@@ -12,7 +12,7 @@ For open-source users, developers, and hobbyists, we offer community-driven supp
 
 ## Enterprise Support
 
-For organizations running Onyx in mission-critical production environments, we offer commercial enterprise support with SLAs.
+For organizations running onVMs in mission-critical production environments, we offer commercial enterprise support with SLAs.
 
 Enterprise support includes:
 - 24/7 incident response for severity 1 issues.

@@ -4,7 +4,7 @@ This guide covers the installation of the AI Hypervisor Platform in a production
 
 ## Architecture Prerequisites
 
-Onyx consists of two main deployment tiers:
+onVMs consists of two main deployment tiers:
 1. **The Control Plane:** Runs easily on a standard Kubernetes cluster (managed or self-hosted).
 2. **The Data Plane (Host Agents):** Runs directly on your bare-metal GPU nodes.
 

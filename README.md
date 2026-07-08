@@ -18,11 +18,15 @@
 
 <br/>
 
-AI Hypervisor Platform (Onyx) provides service operators with a unified control plane to provision, schedule, and observe virtual machines tailored specifically for GPU-accelerated workloads (inference and training). It marries bare-metal performance with cloud-native operational primitives, delivering strict multi-tenant isolation, intelligent NUMA-aware scheduling, and deep telemetry out-of-the-box.
+AI Hypervisor Platform (onVMs) provides service operators with a unified control plane to provision, schedule, and observe virtual machines tailored specifically for GPU-accelerated workloads (inference and training). It marries bare-metal performance with cloud-native operational primitives, delivering strict multi-tenant isolation, intelligent NUMA-aware scheduling, and deep telemetry out-of-the-box.
 
 Your AI infrastructure deserves determinism. Traditional virtualization adds unacceptable latency to NVLink and GPU direct memory access; bare-metal orchestration is inflexible for true multi-tenancy. AI Hypervisor bridges this gap.
 
 ## ⚡ Core Features
+
+<div align="center">
+  <img src="docs/site/animations/features.svg" alt="Core Features Animation" width="100%" />
+</div>
 
 - **Intelligent GPU Orchestration:** Advanced scheduling engine supporting bin-packing, spread policies, and strict NUMA node affinity for optimal PCIe lane utilization.
 - **Hardware-Native Virtualization:** Secure, low-overhead VM lifecycle management directly interfacing with KVM/QEMU via Libvirt. Zero CPU throttling during provisioning.
@@ -33,6 +37,10 @@ Your AI infrastructure deserves determinism. Traditional virtualization adds una
 ---
 
 ## 🏗️ Architecture Overview
+
+<div align="center">
+  <img src="docs/site/animations/architecture.svg" alt="Architecture Animation" width="100%" />
+</div>
 
 The system is composed of modular, loosely coupled microservices communicating via an event-driven message bus. PostgreSQL serves as the authoritative state store, while Redis handles ephemeral state, locking, and fast-path scheduler caching.
 
@@ -142,6 +150,10 @@ A clean, modular layout standardizing Go development practices:
 
 ## 📈 Performance & Scale
 
+<div align="center">
+  <img src="docs/site/animations/performance.svg" alt="Performance Animation" width="100%" />
+</div>
+
 Designed to impose near-zero overhead on workloads.
 - **Latency:** Sub-millisecond API response times via Redis caching.
 - **Throughput:** Capable of scheduling and orchestrating thousands of concurrent VM provisioning events using asynchronous NATS workers.
@@ -167,5 +179,5 @@ Licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 <div align="center">
   <b>Built for AI Infrastructure.</b> <br/>
-  <i>Maintained by the Onyx Platform Engineering Team.</i>
+  <i>Maintained by the onVMs Platform Engineering Team.</i>
 </div>

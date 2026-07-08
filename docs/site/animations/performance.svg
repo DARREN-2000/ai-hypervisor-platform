@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 200" width="100%" height="100%">
+  <rect width="100%" height="100%" fill="#0d1117" rx="8" />
+
+  <g transform="translate(50, 150)">
+    <!-- X/Y Axes -->
+    <path d="M0,0 L400,0 M0,0 L0,-100" stroke="#30363d" stroke-width="2" />
+
+    <!-- Area graph -->
+    <path d="M0,0 L0,-20 Q100,-80 200,-50 T400,-90 L400,0 Z" fill="#238636" opacity="0.3" />
+    <path d="M0,-20 Q100,-80 200,-50 T400,-90" fill="none" stroke="#2ea043" stroke-width="3">
+       <animate attributeName="stroke-dasharray" values="0,500; 500,0" dur="3s" fill="freeze" />
+    </path>
+
+    <path d="M0,0 L0,-10 Q100,-30 200,-20 T400,-40 L400,0 Z" fill="#1f6feb" opacity="0.3" />
+    <path d="M0,-10 Q100,-30 200,-20 T400,-40" fill="none" stroke="#58a6ff" stroke-width="3">
+       <animate attributeName="stroke-dasharray" values="0,500; 500,0" dur="3s" fill="freeze" />
+    </path>
+
+    <!-- Moving point -->
+    <circle cx="400" cy="-90" r="5" fill="#2ea043">
+       <animate attributeName="r" values="4;7;4" dur="1s" repeatCount="indefinite" />
+    </circle>
+  </g>
+
+  <!-- Labels -->
+  <text x="450" y="50" font-family="sans-serif" font-size="12" fill="#c9d1d9">onVMs (Bare-metal)</text>
+  <text x="450" y="100" font-family="sans-serif" font-size="12" fill="#c9d1d9">Traditional VM</text>
+  <circle cx="440" cy="46" r="4" fill="#2ea043" />
+  <circle cx="440" cy="96" r="4" fill="#58a6ff" />
+</svg>

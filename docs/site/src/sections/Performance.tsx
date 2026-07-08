@@ -11,7 +11,7 @@ export default function Performance() {
               Speed is a feature.
             </h2>
             <p className="text-lg text-text-muted mb-8 leading-relaxed font-medium">
-              Standard orchestrators like Kubernetes weren't built for AI. They poll state and rely on slow iptables. Onyx is event-driven and uses eBPF, resulting in microsecond scheduling latency.
+              Standard orchestrators like Kubernetes weren't built for AI. They poll state and rely on slow iptables. onVMs is event-driven and uses eBPF, resulting in microsecond scheduling latency.
             </p>
             <div className="flex gap-10">
               <div>
@@ -34,7 +34,7 @@ export default function Performance() {
             <div className="space-y-8">
               <div>
                 <div className="flex justify-between text-sm mb-3">
-                  <span className="text-zinc-100 font-medium flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></span>Onyx</span>
+                  <span className="text-zinc-100 font-medium flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></span>onVMs</span>
                   <span className="font-mono text-emerald-400">0.8ms</span>
                 </div>
                 <div className="w-full bg-white/[0.04] rounded-full h-2 overflow-hidden border border-white/[0.02]">

@@ -1,6 +1,6 @@
 # API Reference
 
-The Onyx API is RESTful and uses standard HTTP methods and status codes. Authentication is handled via Bearer JWTs.
+The onVMs API is RESTful and uses standard HTTP methods and status codes. Authentication is handled via Bearer JWTs.
 
 *Full OpenAPI 3.0 specification is available at `docs/api/openapi.yaml` (coming soon).*
 

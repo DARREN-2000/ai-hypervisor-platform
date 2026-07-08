@@ -6,7 +6,7 @@ export default function Solution() {
     {
       icon: <Layers size={22} className="text-zinc-300" />,
       title: "Unified Resource Pool",
-      description: "Onyx abstracts all your disparate GPUs—across clouds and on-prem—into a single, logical cluster."
+      description: "onVMs abstracts all your disparate GPUs—across clouds and on-prem—into a single, logical cluster."
     },
     {
       icon: <Zap size={22} className="text-zinc-300" />,
@@ -16,7 +16,7 @@ export default function Solution() {
     {
       icon: <Shield size={22} className="text-zinc-300" />,
       title: "Fault-Tolerant by Default",
-      description: "Automatic checkpointing and job resumption. If a node dies, Onyx simply reschedules and resumes."
+      description: "Automatic checkpointing and job resumption. If a node dies, onVMs simply reschedules and resumes."
     }
   ]
 
@@ -29,7 +29,7 @@ export default function Solution() {
             One OS for all your compute.
           </h2>
           <p className="text-lg text-text-muted leading-relaxed font-medium">
-            Onyx abstracts away the chaos of cluster management, networking, and workload orchestration into a single, elegant layer.
+            onVMs abstracts away the chaos of cluster management, networking, and workload orchestration into a single, elegant layer.
           </p>
         </div>
 

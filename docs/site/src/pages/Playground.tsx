@@ -14,7 +14,7 @@ const MOCK_LOGS = [
   "Initializing GPU cluster allocation...",
   "Allocating 4x NVIDIA A100 GPUs...",
   "Mounting NVMe storage volumes...",
-  "Loading container image: onyx/llm-worker:v2.4...",
+  "Loading container image: onvms/llm-worker:v2.4...",
   "Starting eBPF network isolation...",
   "Establishing secure peer-to-peer mesh...",
   "Booting VM micro-kernel...",
@@ -132,7 +132,7 @@ export default function Playground() {
               Interactive Dashboard
             </h1>
             <p className="text-text-muted">
-              Live simulation of the Onyx AI Hypervisor Control Plane.
+              Live simulation of the onVMs AI Hypervisor Control Plane.
             </p>
           </div>
           <div className="flex items-center gap-3">
@@ -181,7 +181,7 @@ export default function Playground() {
                         <Server size={16} className="text-zinc-400" />
                       </div>
                       <div>
-                        <div className="text-sm font-medium">onyx-node-{node}</div>
+                        <div className="text-sm font-medium">onvms-node-{node}</div>
                         <div className="text-xs text-zinc-500">8x H100 • 2TB RAM</div>
                       </div>
                     </div>
@@ -277,7 +277,7 @@ export default function Playground() {
               <div className="px-4 py-2 bg-white/5 border-b border-white/10 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <TerminalIcon size={14} className="text-zinc-400" />
-                  <span className="text-xs font-medium text-zinc-400 font-mono">onyx-controller-tty1</span>
+                  <span className="text-xs font-medium text-zinc-400 font-mono">onvms-controller-tty1</span>
                 </div>
                 <div className="flex gap-1.5">
                   <div className="w-2.5 h-2.5 rounded-full bg-red-500/50"></div>

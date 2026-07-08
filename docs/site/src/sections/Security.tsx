@@ -8,7 +8,7 @@ export default function Security() {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-6">Enterprise-grade by default.</h2>
           <p className="text-lg text-text-muted leading-relaxed">
-            Unblock procurement and compliance teams from day one. Onyx is built with zero-trust principles, isolated execution environments, and comprehensive audit logging.
+            Unblock procurement and compliance teams from day one. onVMs is built with zero-trust principles, isolated execution environments, and comprehensive audit logging.
           </p>
         </div>
 
